@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;Main_Project/src/main/webapp/user.jsp&apos; to &apos;user_details.jsp&apos;" description="Rename resource &apos;user.jsp&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/webapp/user.jsp" name="user_details.jsp" stamp="1776925781693" updateReferences="true"/>
+</session>

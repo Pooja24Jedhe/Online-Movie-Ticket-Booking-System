@@ -1,0 +1,38 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<%
+String title = request.getParameter("title");
+String lang = request.getParameter("language");
+String date = request.getParameter("date");
+String time = request.getParameter("time");
+String seats = request.getParameter("seats");
+String total = request.getParameter("total");
+%>
+<div class="container mt-5">
+    <div class="card p-4 shadow">
+        <h2 class="text-center text-danger">Movie Ticket Bill</h2>
+        <hr>
+
+        <p><b>Movie:</b> <%= title %></p>
+        <p><b>Language:</b> <%= lang %></p>
+        <p><b>Date:</b> <%= date %></p>
+        <p><b>Time:</b> <%= time %></p>
+        <p><b>Seats:</b> <%= seats %></p>
+
+        <hr>
+        <h4 class="text-success">Total Amount: ₹<%= total %></h4>
+
+        <div class="text-center mt-4">
+            <button class="btn btn-success">Confirm Payment</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

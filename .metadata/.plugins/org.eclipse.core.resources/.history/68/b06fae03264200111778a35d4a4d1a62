@@ -1,0 +1,70 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<%
+String title = request.getParameter("title");
+String lang = request.getParameter("language");
+String date = request.getParameter("date");
+String time = request.getParameter("time");
+String seats = request.getParameter("seats");
+String total = request.getParameter("total");
+%>
+<div class="container mt-4">
+
+    <!-- Movie Info Card -->
+    <div class="card shadow-lg p-3 mb-4 rounded">
+        <div class="row text-center text-md-start">
+            <div class="col-md-8">
+                <h2 class="text-danger fw-bold"><%= title %></h2>
+                <h5 class="text-secondary"><%= lang %></h5>
+            </div>
+            <div class="col-md-4 text-md-end mt-2 mt-md-0">
+                <span class="badge bg-primary fs-6 p-2">Date: <%= date %></span><br>
+                <span class="badge bg-dark fs-6 p-2 mt-2">Time: <%= time %></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seat Section -->
+    <div class="card shadow-lg p-4 rounded">
+        <h4 class="text-center text-primary mb-3">🎟 Select Your Seats</h4>
+
+        <div class="seat-container">
+        <%
+        for(int i=1;i<=30;i++){
+        %>
+            <button class="seat" onclick="toggleSeat(this,<%= i%>)"><%= i %></button>
+        <%
+        }
+        %>
+        </div>
+    </div>
+
+    <!-- Summary Card -->
+    <div class="card shadow-lg p-4 mt-4 rounded">
+        <h4 class="text-center text-success">Booking Summary</h4>
+        <hr>
+
+        <p><b>Selected Seats:</b> <span id="seats">None</span></p>
+        <p><b>Ticket Price:</b> ₹<span id="price"><%= p %></span></p>
+
+        <h5 class="text-danger mt-3">
+            Total: ₹<span id="total">0</span>
+        </h5>
+
+        <div class="text-center mt-3">
+            <button class="btn btn-danger px-4 py-2 fw-bold" onclick="goToPayment()">
+                Proceed to Payment
+            </button>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

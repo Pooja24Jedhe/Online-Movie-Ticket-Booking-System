@@ -1,0 +1,13 @@
+127.0.0.1 - - [31/Mar/2026:20:49:07 +0530] "GET / HTTP/1.1" 404 752
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:49:08 +0530] "GET /Main_Project/login.jsp HTTP/1.1" 200 956
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:49:08 +0530] "GET /Main_Project/CSS/style.css HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:49:09 +0530] "GET /Main_Project/images/background/backimg1.png HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:49:09 +0530] "GET /favicon.ico HTTP/1.1" 404 763
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:49:37 +0530] "POST /Main_Project/loginServlet HTTP/1.1" 200 96
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:49:40 +0530] "GET /Main_Project/login.jsp HTTP/1.1" 200 956
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:49:43 +0530] "GET /Main_Project/register.jsp HTTP/1.1" 200 1307
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:50:20 +0530] "GET /Main_Project/registerServlet?fullname=Shubham+&email=shubham%40123&password=shubh%40123&cpass=shubh%40123&submit= HTTP/1.1" 200 87
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:50:23 +0530] "GET /Main_Project/login.jsp HTTP/1.1" 200 956
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:50:41 +0530] "POST /Main_Project/loginServlet HTTP/1.1" 200 82
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:20:50:44 +0530] "GET /Main_Project/index.jsp HTTP/1.1" 200 157
+0:0:0:0:0:0:0:1 - - [31/Mar/2026:21:22:19 +0530] "GET /Main_Project/register.jsp HTTP/1.1" 200 1307

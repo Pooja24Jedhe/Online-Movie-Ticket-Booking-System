@@ -1,0 +1,84 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<%@ page import="java.sql.*" %>
+
+<%
+String url = "jdbc:mysql://localhost:3306/mtbsystem";
+String user = "root";
+String pass = "Pooja@123";
+
+Connection con = null;
+PreparedStatement ps = null;
+
+try {
+    Class.forName("com.mysql.cj.jdbc.Driver");
+    con = DriverManager.getConnection(url, user, pass);
+
+    String deleteId = request.getParameter("delete");
+
+    String name = request.getParameter("name");
+    String city = request.getParameter("city");
+    String showTimes = request.getParameter("showTimes"); // comma separated
+
+    // ✅ DELETE
+    if (deleteId != null) {
+
+        // delete shows first (child table)
+        ps = con.prepareStatement("DELETE FROM shows WHERE theater_id=?");
+        ps.setInt(1, Integer.parseInt(deleteId));
+        ps.executeUpdate();
+
+        // delete theater
+        ps = con.prepareStatement("DELETE FROM theaters WHERE id=?");
+        ps.setInt(1, Integer.parseInt(deleteId));
+        ps.executeUpdate();
+    }
+
+    // ✅ INSERT
+    else if (name != null && city != null && showTimes != null &&
+            !name.isEmpty() && !city.isEmpty()) {
+
+        // insert theater
+        ps = con.prepareStatement(
+            "INSERT INTO theaters(name, city) VALUES(?,?)",
+            Statement.RETURN_GENERATED_KEYS
+        );
+
+        ps.setString(1, name);
+        ps.setString(2, city);
+        ps.executeUpdate();
+
+        // get theater_id
+        ResultSet rsKey = ps.getGeneratedKeys();
+        int theaterId = 0;
+        if (rsKey.next()) {
+            theaterId = rsKey.getInt(1);
+        }
+
+        // insert multiple show times
+        String[] times = showTimes.split(",");
+
+        for (String t : times) {
+            ps = con.prepareStatement(
+                "INSERT INTO shows(theater_id, show_time) VALUES(?,?)"
+            );
+            ps.setInt(1, theaterId);
+            ps.setString(2, t.trim());
+            ps.executeUpdate();
+        }
+    }
+
+} catch (Exception e) {
+    out.println(e);
+}
+%>
+
+</body>
+</html>

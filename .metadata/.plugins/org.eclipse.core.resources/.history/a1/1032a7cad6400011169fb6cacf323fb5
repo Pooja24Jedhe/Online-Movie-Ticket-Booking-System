@@ -1,0 +1,180 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ page import="java.sql.*" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background-color: #f5f5f5; }
+        .card { border-radius: 15px; }
+    </style>
+</head>
+
+<body>
+
+<%
+    String url = "jdbc:mysql://localhost:3306/mtbsystem";
+    String user = "root";
+    String pass = "Pooja@123";
+
+    Connection con = null;
+    PreparedStatement ps = null;
+
+    try {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        con = DriverManager.getConnection(url, user, pass);
+
+        String deleteId = request.getParameter("delete");
+        String editId = request.getParameter("edit");
+
+        String rno = request.getParameter("rno");
+        String fullname = request.getParameter("fullname");
+        String email = request.getParameter("email");
+        String password = request.getParameter("password");
+
+        // DELETE
+        if (deleteId != null) {
+            ps = con.prepareStatement("DELETE FROM registration_information WHERE rno=?");
+            ps.setInt(1, Integer.parseInt(deleteId));
+            ps.executeUpdate();
+        }
+
+        // UPDATE (only when form submitted with rno AND not coming from edit click)
+        else if (rno != null && !rno.isEmpty() && fullname != null) {
+            ps = con.prepareStatement(
+                "UPDATE registration_information SET fullname=?, email=?, password=? WHERE rno=?"
+            );
+
+            ps.setString(1, fullname);
+            ps.setString(2, email);
+            ps.setString(3, password);
+            ps.setInt(4, Integer.parseInt(rno));
+
+            ps.executeUpdate();
+        }
+
+        // INSERT
+        else if (fullname != null && email != null && password != null &&
+            !fullname.isEmpty() && !email.isEmpty() && !password.isEmpty()) {
+
+            ps = con.prepareStatement(
+                "INSERT INTO registration_information(fullname,email,password) VALUES(?,?,?)"
+            );
+
+            ps.setString(1, fullname);
+            ps.setString(2, email);
+            ps.setString(3, password);
+
+            ps.executeUpdate();
+        }
+
+    }
+        catch (Exception e) {
+            out.println(e);
+        }
+   
+    %>
+
+<div class="d-flex">
+
+    <!-- SIDEBAR -->
+    <div class="bg-secondary text-white p-3" style="width:25%;">
+        <h3 class="text-info">Admin Dashboard</h3>
+        <hr class="border border-3 border-black">
+        <a href="user_details.jsp" class="text-white d-block mb-2 fs-4" style="text-decoration:none;">Users Details</a>
+        <a href="movies_details.jsp" class="text-white d-block mb-2 fs-4" style="text-decoration:none;">Movies Details</a>
+        <a href="theater_details.jsp" class="text-white d-block fs-4" style="text-decoration:none;">Theater Details</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container-fluid p-4">
+
+        <h2 class="mb-4">User Details</h2>
+
+        <!-- FORM CARD -->
+        <div class="card p-4 mb-4 shadow">
+            <h4>
+                <%= request.getParameter("edit") != null ? "Update User" : "Add User" %>
+            </h4>
+
+            <form method="post">
+                <input type="hidden" name="rno"
+                    value="<%= request.getParameter("edit") != null ? request.getParameter("edit") : "" %>">
+
+                <input type="text" name="fullname" placeholder="Full Name"
+                    class="form-control mb-2"
+                    value="<%= request.getAttribute("edit_fullname") != null ? request.getAttribute("edit_fullname") : "" %>" required>
+
+                <input type="email" name="email" placeholder="Email"
+                    class="form-control mb-2"
+                    value="<%= request.getAttribute("edit_email") != null ? request.getAttribute("edit_email") : "" %>" required>
+
+                <input type="text" name="password" placeholder="Password"
+                    class="form-control mb-2"
+                    value="<%= request.getAttribute("edit_password") != null ? request.getAttribute("edit_password") : "" %>" required>
+
+                <button class="btn btn-primary">
+                    <%= request.getParameter("edit") != null ? "Update User" : "Add User" %>
+                </button>
+
+                <% if(request.getParameter("edit") != null){ %>
+                    <a href="dashboard.jsp" class="btn btn-secondary">Cancel</a>
+                <% } %>
+            </form>
+        </div>
+
+        <!-- TABLE -->
+        <div class="card p-4 shadow">
+            <h4>User List</h4>
+
+            <table class="table table-bordered mt-3">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>Action</th>
+                </tr>
+
+                <%
+                    Statement stmt = con.createStatement();
+                    ResultSet rs = stmt.executeQuery("SELECT * FROM registration_information");
+
+                    while (rs.next()) {
+                %>
+
+                <tr>
+                    <td><%= rs.getInt("rno") %></td>
+                    <td><%= rs.getString("fullname") %></td>
+                    <td><%= rs.getString("email") %></td>
+                    <td><%= rs.getString("password") %></td>
+
+                    <td>
+               
+
+                        <!-- DELETE -->
+                        <form method="post" style="display:inline;">
+                            <input type="hidden" name="delete" value="<%=rs.getInt("rno")%>">
+                            <button class="btn btn-danger btn-sm"
+                                onclick="return confirm('Delete user?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <% } %>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

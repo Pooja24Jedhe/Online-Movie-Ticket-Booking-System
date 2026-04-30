@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Main Page</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ✅ FULL BACKGROUND IMAGE */
+body {
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('images/background/main_login_bg_img.png') no-repeat center center/cover;
+    position: relative;
+}
+
+/* ✅ BLUR LAYER */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    filter: blur(8px);
+    z-index: -1;
+}
+
+/* ✅ CENTER CARD */
+.card-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    color: #ff7a18;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.btn-custom {
+    width: 100%;
+    padding: 12px;
+    border-radius: 30px;
+    font-weight: 600;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.btn-user, .btn-admin {
+    background: linear-gradient(135deg, rgb(218, 90, 111));
+}
+
+.btn-user:hover, .btn-admin:hover {
+    transform: scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card-box">
+    <h2>Login As</h2>
+
+    <a href="login.jsp" class="btn btn-custom btn-user mb-3 fs-5">User</a>
+    <a href="admin_login.jsp" class="btn btn-custom btn-admin fs-5">Admin</a>
+</div>
+
+</body>
+</html>

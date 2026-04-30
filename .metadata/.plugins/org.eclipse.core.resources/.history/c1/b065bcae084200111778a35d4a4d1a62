@@ -1,0 +1,504 @@
+<%@page import="java.sql.ResultSet"%>
+<%@page import="java.sql.PreparedStatement"%>
+<%@page import="java.sql.DriverManager"%>
+<%@page import="java.sql.Connection"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <title>Movie Details Page</title>
+</head>
+<body>
+
+    <header>
+        <!-- Mobile view - navigation bar-->
+        <section class="d-lg-none">
+            <div class="d-flex justify-content-between">
+               <form action="searchservlet" method="get" class="mt-4 m-1">
+                <input type="text" placeholder="Search movie here" required class="form-control">
+               </form>
+               <button class="btn btn-danger m-3 mt-4 h-25 align-content-center" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight">&#9776</button>
+            </div>            
+            
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight">
+              <div class="offcanvas-header d-flex justify-content-between">                
+                 <img src="./images/illustration/logo.png" alt="img1" height="100vh" width="120px">
+                 <button type="button" class="btn btn-danger h-50" data-bs-dismiss="offcanvas"><i class="fa-solid fa-xmark text-white pb-2"></i></button>
+              </div>
+              <div class="offcanvas-body offclass">
+                <li class="list1"><a href="index.jsp" class=" anc text-white fs-4">Home</a></li>
+                <li class="list1"><a href="dovie_details.jsp" class="anc text-white fs-4">Movie Details</a></li>
+                <li class="list1"><a href="#" class="anc text-white fs-4">Booking details</a></li>
+                <li class="list1"><a href="#" class="anc text-white fs-4">Profile</a></li>
+              </div>
+            </div>
+        </section>
+        <!-- Desktop view - navigation bar -->
+        <section class="d-none d-lg-block">
+                <div class="m-2">
+                    <form action="searchservlet" method="get" class="d-flex justify-content-center"><input type="text" class="form-control m-2 w-50" placeholder="search movie here" required></form>
+                </div>
+            <nav class="navbar">
+               <ul class="d-flex justify-content-around w-100 ">
+                   <li><a href="index.jsp" class="fs-4">Home</a></li>
+                   <li><a href="movie_details.jsp" class="fs-4">Movie Details</a></li>
+                   <li><a href="#" class="fs-4">Booking Details</a></li>
+                   <li><a href="#" class="fs-4">Profile</a></li>
+               </ul>
+            </nav>
+        </section>
+    </header>
+    
+    
+    <!-- Second section starts here -->
+        <section>
+           <div class="bgcolclass p-2">
+            <h2 class="m-4"><b>Movies</b></h2>
+           <div class="m-4 d-flex gap-3">
+            <button class="btn btclass pe-4 text-center"><a href="#english" class="anc text-white">English</a></button>
+            <button class="btn btclass pe-4 text-center"><a href="#hindi" class="anc text-white">Hindi</a></button>
+            <button class="btn btclass pe-4 text-center"><a href="#marathi" class="anc text-white">Marathi</a></button>
+           </div>
+           </div>
+
+           <!-- English movies section starts here -->
+          
+           <div id="english">
+             <h3 class="text-center m-5 text1"><b><u>English Movies</u></b></h3>
+             <div class="container div1">
+                   <div class="row">
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                      <figure class="card cardclass">
+                      <img src="./images/illustration/avatar_fire_and_ash.png" class="movieimg1" alt="Avatar">
+                      <figcaption class="card-body">
+                      <h4><b>Avatar: Fire And Ash</b></h4>
+                      <p>English</p>
+                      <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Avatar: Fire And Ash"
+                   data-desc="The biggest film in the world, the ultimate cinematic experience and spectacle, goes even bigger with Avatar: Fire and Ash. In the aftermath of great loss, Jake Sully and Neytiri confront a new and dangerous force on Pandora. As tensions rise, their family`s strength and unity are tested like never before."
+                   data-img="images/illustration/avatar_fire_and_ash.png" data-lang="English" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                      </figcaption>
+                      </figure>
+                    </div>
+                
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Crime101Movie1.jpg" class="movieimg1" alt="Crime101">
+                        <figcaption class="card-body">
+                            <h4><b>Crime 101</b></h4>
+                            <p>English</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Crime 101"
+                    data-desc="An elusive thief, eyeing his final score, encounters a disillusioned insurance broker at her own crossroads. As their paths intertwine, a relentless detective trails them, hoping to thwart the multi-million dollar heist they are planning." 
+                    data-img="./images/illustration/Crime101Movie1.jpg" data-lang="English" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/EpicMovie1.jpg" class="movieimg1" alt="Epic">
+                        <figcaption class="card-body">
+                            <h4><b>Epic</b></h4>
+                            <p>English</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Epic"
+                    data-desc="`Epic` tells the story of a battle raging all around us between the forces of good who protect nature and the forces of evil who wish to see it destroyed. When a teenage girl finds herself magically transported into this secret universe, she must band together with a rag-tag team of fun and unique characters to save their world...and ours." 
+                    data-img="./images/illustration/EpicMovie1.jpg" data-lang="English" data-price="200"><button class="btn bg-danger text-white col-12">Book tickets</button></div>     
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/GoatMovie1.jpg" class="movieimg1" alt="Goat">
+                        <figcaption class="card-body">
+                            <h4><b>Goat</b></h4>
+                            <p>English</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Goat"
+                    data-desc="A small goat with big dreams gets a once-in-a-lifetime shot to join the pros and play roarball, a high-intensity, co-ed, full-contact sport dominated by the fastest, fiercest animals in the world." 
+                    data-img="./images/illustration/GoatMovie1.jpg" data-lang="English" data-price="250"><button class="btn bg-danger text-white col-12">Book tickets</button></div>                            
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/GoodLuckHaveFunMovie1.jpg" class="movieimg1" alt="GLHFDD">
+                        <figcaption class="card-body">
+                            <h4><b>Good Luck, Have Fun, Don't Die</b></h4>
+                            <p>English</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Good Luck, Have Fun, Don't Die"
+                    data-desc="A 'Man from the Future' arrives at a diner in Los Angeles, where he must recruit the precise combination of disgruntled patrons to join him on a one-night quest to save the world from the terminal threat of a rogue artificial intelligence." 
+                    data-img="./images/illustration/GoodLuckHaveFunMovie1.jpg" data-lang="English" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    
+                    
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/MartySupremeMovie1.jpg" class="movieimg1" alt="MSM">
+                        <figcaption class="card-body">
+                            <h4><b>Marty Supreme</b></h4>
+                            <p>English</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Marty Supreme"
+                    data-desc="A fiercely ambitious young man, Marty Mauser, is determined to forge a career in a sport that commands little respect: professional ping pong. Loosely inspired by the life of the legendary player Marty Reisman, the film chronicles Marty's relentless journey to achieve greatness and elevate his sport to the global stage, revealing the high personal cost of chasing an improbable dream." 
+                    data-img="./images/illustration/MartySupremeMovie1.jpg" data-lang="English" data-price="200"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>  
+                    </div>
+                   
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/OneBattelMovie1.jpg" class="movieimg1" alt="OBAA">
+                        <figcaption class="card-body">
+                            <h4><b>One Battel After Another</b></h4>
+                            <p>English</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="One Battel After Another"
+                    data-desc="Washed-up revolutionary Bob exists in a state of stoned paranoia, surviving off-grid with his spirited, self-reliant daughter, Willa. When his evil nemesis resurfaces after 16 years and she goes missing, the former radical scrambles to find her, as father and daughter both battle the consequences of his past." 
+                    data-img="./images/illustration/OneBattelMovie1.jpg" data-lang="English" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Sinners1.jpg" class="movieimg1" alt="Sinners">
+                        <figcaption class="card-body">
+                            <h4><b>Sinners</b></h4>
+                            <p>English</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Sinners"
+                    data-desc="Trying to leave their troubled lives behind, the twin brothers return to their hometown to start again, only to discover that an even greater evil is waiting to welcome them back." 
+                    data-img="./images/illustration/Sinners1.jpg" data-lang="English" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/TheMovieMovie1.jpg" class="movieimg1" alt="themovie">
+                        <figcaption class="card-body">
+                            <h4><b>The Movie</b></h4>
+                            <p>English</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="The Movie"
+                    data-desc="Dubbed 'the greatest that never was,'Sonny Hayes (Brad Pitt) was FORMULA 1`s most promising phenom of the 1990s until an accident on the track nearly ended his career. Thirty years later, he`s a nomadic racer-for-hire when he`s approached by his former teammate Ruben Cervantes (Javier Bardem), owner of a struggling FORMULA 1 team that is on the verge of collapse." 
+                    data-img="./images/illustration/TheMovieMovie1.jpg" data-lang="English" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Zootopia21.jpg" class="movieimg1" alt="zoo">
+                        <figcaption class="card-body">
+                            <h4><b>Zootopia 2</b></h4>
+                            <p>English</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Zootopia 2"
+                    data-desc="Get ready to race back into the wild, colorful world of Zootopia, where animals talk, hustle, and chase their dreams - just like us! Whether you loved the first Zootopia or are diving in for the first time, this is one ride you don't want to miss!" 
+                    data-img="./images/illustration/Zootopia21.jpg" data-lang="English" data-price="200"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+
+                </div>
+             </div>          
+           </div>
+        </section>
+        <hr>
+
+        <!-- Hindi movies section starts here -->
+        <section>
+            <div id="hindi">
+             <h3 class="text-center m-5 text1"><b><u>Hindi Movies</u></b></h3>
+             </div>
+             <div class="container div1">
+                <div class="row">
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/AssiMovie1.jpg" class="movieimg1" alt="Assi">
+                        <figcaption class="card-body">
+                            <h4><b>Assi</b></h4>
+                            <p>Hindi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Assi"
+                    data-desc="Eighty reported sexual assaults a day, every day. One every twenty minutes and these are just the reported ones. Where does this come from? What does it leave behind? An investigative thriller that unfolds through a powerful courtroom drama" 
+                    data-img="./images/illustration/AssiMovie1.jpg" data-lang="Hindi" data-price="250"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Border2Movie1.jpg" class="movieimg1" alt="Border2">
+                        <figcaption class="card-body">
+                            <h4><b>Border 2</b></h4>
+                            <p>Hindi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Border 2"
+                    data-desc="During the events of the 1971 Indo-Pak war, a new generation of young Indian warriors was getting ready to defend the nation from an even bigger threat to the Indian motherland."
+                    data-img="./images/illustration/Border2Movie1.jpg" data-lang="Hindi" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/O'RomeoMovie1.jpg" class="movieimg1" alt="Romeo">
+                        <figcaption class="card-body">
+                            <h4><b>O'Romeo</b></h4>
+                            <p>Hindi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="O'Romeo"
+                    data-desc="What fate awaits a stone-hearted gangster, a bloodthirsty womaniser, when true love claims him, helpless and unguarded- a gang war that shakes the entire underworld and crime syndicate to their very roots. A forbidden love, the tale of an unrequited passion." 
+                    data-img="./images/illustration/O'RomeoMovie1.jpg" data-lang="Hindi" data-price="200"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                   </div>
+                   <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Vadh2Movie1.jpg" class="movieimg1" alt="Vadh">
+                        <figcaption class="card-body">
+                            <h4><b>Vadh 2</b></h4>
+                            <p>Hindi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Vadh 2"
+                    data-desc="A police officer's pursuit of truth in a shocking prison crime intertwines with the lives of a widowed prison guard and a soon to be released inmate, unravelling a web of morality and redemption." 
+                    data-img="./images/illustration/Vadh2Movie1.jpg" data-lang="Hindi" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/ShatakMovie1.jpg" class="movieimg1" alt="Shatak">
+                        <figcaption class="card-body">
+                            <h4><b>Shatak: Sangh Ke 100 Varsh</b></h4>
+                            <p>Hindi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Shatak: Sangh Ke 100 Varsh"
+                    data-desc="Shatak: Sangh Ke 100 Varsh traces the 100-year journey of the Rashtriya Swayamsevak Sangh, exploring its evolution from its founding years to its present-day influence." 
+                    data-img="./images/illustration/ShatakMovie1.jpg" data-lang="Hindi" data-price="200"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Dhurandhar1.jpg" class="movieimg1" alt="Dhurandhar">
+                        <figcaption class="card-body">
+                            <h4><b>Dhurandhar</b></h4>
+                            <p>Hindi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Dhurandhar"
+                    data-desc="Dhurandhar is a genre-bending, edge-of-the-seat action thriller with big stars playing iconic characters. Told with audacious swagger, the story follows a mysterious 'traveller' as he slips into the heart of Karachi's underbelly and rises through its ranks with lethal precision, only to tear the notorious ISI-Underworld nexus apart from within."
+                    data-img="./images/illustration/Dhurandhar1.jpg" data-lang="Hindi" data-price="200"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Mardaani3Movie1.jpg" class="movieimg1" alt="Mardaani">
+                        <figcaption class="card-body">
+                            <h4><b>Mardaani 3</b></h4>
+                            <p>Hindi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Mardaani 3"
+                    data-desc="In Mardaani 3, Rani Mukerji returns to reprise her unanimously loved character of ACP Shivani Shivaji Roy, a daredevil cop, in YRF's blockbuster franchise. Shivani risks everything in a race against time to save 93 young missing girls of our country, again highlighting a heinous crime happening against girls in this highly-anticipated threequel of India's only hit female-led franchise."
+					data-img="./images/illustration/Mardaani3Movie1.jpg" data-lang="Hindi" data-price="250"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/DoDeewaneMovie1.jpg" class="movieimg1" alt="DoDeewane">
+                        <figcaption class="card-body">
+                            <h4><b>Do Deewane Seher Main</b></h4>
+                            <p>Hindi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Do Deewane Seher Main"
+                    data-desc="Do dil, ek seher, aur ek imperfectly perfect prem kahani!" 
+                    data-img="./images/illustration/DoDeewaneMovie1.jpg" data-lang="Hindi" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    
+                </div>
+             </div>
+         
+        </section>
+        <hr>
+        <!-- Marathi movies section starts here -->
+        <section>
+            <div id="marathi">
+             <h3 class="text-center m-5 text1"><b><u>Marathi Movies</u></b></h3>
+             <div class="container div1">
+                <div class="row">
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/RanpatiShivray1.jpg" class="movieimg1" alt="RSSA">
+                        <figcaption class="card-body">
+                            <h4><b>Ranapati Shivray - Swari Agra</b></h4>
+                            <p>Marathi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Ranapati Shivray - Swari Agra"
+                    data-desc="Set during the daring Agra chapter of Chhatrapati Shivaji Maharaj's life. The story follows his strategic brilliance, struggle against political betrayal, and the trials of Mughal captivity, highlighting the loyalty of his companions and one of Indian history's most legendary escapes. Bravery, strategy, and emotion drive a tale that celebrates Shivaji Maharaj's indomitable spirit." 
+                    data-img="./images/illustration/RanpatiShivray1.jpg" data-lang="Marathi" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/RubabMovie1.jpg" class="movieimg1" alt="Rubab">
+                        <figcaption class="card-body">
+                            <h4><b>Rubaab</b></h4>
+                            <p>Marathi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Rubab"
+                    data-desc="A story of fearless love, lived with pride and passion. Suraj, known for his charm and quiet confidence, meets Vaishali, a bold, free-spirited girl who believes in loving on her own terms." 
+                    data-img="./images/illustration/RubabMovie1.jpg" data-lang="Marathi" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/SadeMade3Movie1.jpg" class="movieimg1" alt="pesm3">
+                        <figcaption class="card-body">
+                            <h4><b>Punha Ekda Sade Made Teen</b></h4>
+                            <p>Marathi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title=" "
+                    data-desc="Punha Ekda Sade Made Teen reunites the eccentric brothers Ratan, Madan, and Chandan years after the original film as they continue running their garage under their strict 'no women, no marriage' rule. When new romantic entanglements and the return of Kamini disrupt their routine, the trio are pulled into fresh chaos, blending nostalgia with modern comedic twists." 
+                    data-img="./images/illustration/SadeMade3Movie1.jpg" data-lang="Marathi" data-price="150" ><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div> 
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/JabratMovie1.jpg" class="movieimg1" alt="Jabrat">
+                        <figcaption class="card-body">
+                            <h4><b>Jabraat</b></h4>
+                            <p>Marathi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Jabrat"
+                    data-desc="The story revolves around the themes of love, music, and rivalry. It follows a group of friends whose lives are intertwined through their shared passion for dance and music. While the film celebrates the joy of lifelong friendships, it also explores the challenges that test those bonds." 
+                    data-img="./images/illustration/JabratMovie1.jpg" data-lang="Marathi" data-price="200"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/KrantijyotiVidyalayMovie1.jpg" class="movieimg1" alt="kjv">
+                        <figcaption class="card-body">
+                            <h4><b>Krantijyoti Vidyalay Marathi Madhyam</b></h4>
+                            <p>Marathi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Krantijyoti Vidyalay Marathi Madhyam"
+                    data-desc="A heartfelt tribute to the Marathi-medium schools celebrating their enduring values, rich culture, vital learnings, and timeless nostalgia." 
+                    data-img="./images/illustration/KrantijyotiVidyalayMovie1.jpg" data-lang="Marathi" data-price="200"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/AgbaiSunSasuMovie1.jpg" class="movieimg1" alt="ASS">
+                        <figcaption class="card-body">
+                            <h4><b>Aga Aga Sunbai! Kay Mhanta Sasubai</b></h4>
+                            <p>Marathi</p>
+                            <div class="d-flex justify-content-center" onclick="OpenMovie(this)" data-title="Aga Aga Sunbai! Kay Mhanta Sasubai"
+                    data-desc="When fate ties newly married Manasvi to her spirited mother-in-law Smita, the two become an unlikely duo brought together not by choice, but by circumstance." 
+                    data-img="./images/illustration/AgbaiSunSasuMovie1.jpg" data-lang="Marathi" data-price="150"><button class="btn bg-danger text-white col-12">Book tickets</button></div>
+                        </figcaption>
+                        </figure>
+                    </div>
+
+                </div> 
+             </div>
+            </div>
+        </section> 
+        <!-- Second section ends here -->     
+
+        <!-- Third section starts here -->
+        <section>
+            <div class="bgcolclass p-2 my-5">
+              <h1 class="m-4 text1 text-center">Upcoming Shows</h1>
+            
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Hanuman1.jpg" class="movieimg1" alt="hanuman">
+                        <figcaption class="card-body">
+                            <h4><b>Chiranjeevi Hanuman: The Eternal</b></h4>
+                            <p>Hindi</p>
+                        </figcaption>
+                        </figure>
+                </div>
+                <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/SpiderManMovie1.jpg" class="movieimg1" alt="spiderman">
+                        <figcaption class="card-body">
+                            <h4><b>Spider-Man: Brand New Day</b></h4>
+                            <p>English</p>
+                        </figcaption>
+                        </figure>
+                </div>
+                <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/C_ShivajiMaharaj1.jpg" class="movieimg1" alt="shivaji">
+                        <figcaption class="card-body">
+                            <h4><b>The Pride Of Bharat-Chhatrapati Shivaji Maharaj</b></h4>
+                            <p>English, Hindi</p>
+                        </figcaption>
+                        </figure>
+                </div>
+                <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/King1.jpg" class="movieimg1" alt="King">
+                        <figcaption class="card-body">
+                            <h4><b>King</b></h4>
+                            <p>Hindi</p>
+                        </figcaption>
+                        </figure>
+                </div>
+                <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Tighee1.jpg" class="movieimg1" alt="tighee">
+                        <figcaption class="card-body">
+                            <h4><b>Tighee</b></h4>
+                            <p>Marathi</p>
+                        </figcaption>
+                        </figure>
+                </div>
+                <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Drishyam31.jpg" class="movieimg1" alt="drishyam">
+                        <figcaption class="card-body">
+                            <h4><b>Drishyam 3</b></h4>
+                            <p>Hindi</p>
+                        </figcaption>
+                        </figure>
+                </div>
+                <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/Avengers1.jpg" class="movieimg1" alt="Avengers">
+                        <figcaption class="card-body">
+                            <h4><b>Avengers: Doomsday</b></h4>
+                            <p>English</p>
+                        </figcaption>
+                        </figure>
+                </div>
+                <div class="col-lg-4 col-xl-3 col-md-6 d-flex justify-content-center align-items-center">
+                        <figure class="card cardclass">
+                        <img src="./images/illustration/BhoothBangla1.jpg" class="movieimg1" alt="bhooth">
+                        <figcaption class="card-body">
+                            <h4><b>Bhooth Bangla</b></h4>
+                            <p>Hindi</p>
+                        </figcaption>
+                        </figure>
+                </div>
+             </div>
+            </div>                          
+          </div>
+        </section>
+        <!-- Third section ends here -->
+
+        <footer class="footer">
+        <div class="footer-content">
+          <h5 class="text-white">© 2026 by <span class="text-dark">POOJA JEDHE</span> | All Rights Reserved</h5>
+        </div>
+      </footer>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
